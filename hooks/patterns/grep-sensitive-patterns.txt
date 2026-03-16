@@ -1,0 +1,41 @@
+# Patterns to detect grep searches looking for secret values
+# Used by gate-1-read-guard.sh
+#
+# These patterns match against the user's grep search string (the pattern field),
+# NOT against file content. Use prefix strings, not regex character classes.
+
+# --- Cloud key prefixes ---
+AKIA
+ASIA
+
+# --- Environment variable names (searching for values) ---
+DATABASE_URL
+DB_PASSWORD
+API_KEY
+API_SECRET
+SECRET_KEY
+ACCESS_KEY
+PRIVATE_KEY
+AUTH_TOKEN
+
+# --- Connection strings ---
+mongodb(\+srv)?://
+postgres(ql)?://
+mysql://
+redis://
+amqp://
+
+# --- Token format prefixes ---
+ghp_
+gho_
+github_pat_
+sk-[A-Za-z0-9]
+xoxb-
+xoxp-
+eyJ
+
+# --- PEM / certificate headers ---
+BEGIN.*PRIVATE
+BEGIN.*RSA
+BEGIN.*EC
+BEGIN.*CERTIFICATE

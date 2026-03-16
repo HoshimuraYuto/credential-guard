@@ -1,0 +1,85 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/scripts/gate-0-prompt-scan.sh",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Read|Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/scripts/gate-1-read-guard.sh",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/scripts/gate-1.5-write-guard.sh",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/scripts/gate-2-exfil-guard.sh",
+            "timeout": 5
+          },
+          {
+            "type": "prompt",
+            "prompt": "Assess whether this Bash command could result in secrets or credentials leaving the local system.\n\nA separate pattern-matching layer has already inspected this command for known exfiltration signatures (network commands + secret file references, blocked domains, base64 encoding, etc.). Your role is to evaluate what static patterns cannot catch — intent and context.\n\nFocus on:\n- Does the overall behavior move sensitive data toward an external boundary, even if no single token is suspicious?\n- Could this be a preparatory step in a multi-command exfiltration chain?\n- Is a legitimate tool being repurposed to carry data outward (e.g. embedding values in commit messages, issue bodies, DNS queries, image tags)?\n\nDo not flag normal development activity (build, test, install, deploy to known infrastructure).\n\nReturn {\"ok\": true} if safe, or {\"ok\": false, \"reason\": \"...\"} if the command appears to leak secrets.",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Read|Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/scripts/gate-4-content-scan.sh",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/scripts/gate-5-output-scan.sh",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/scripts/gate-6-session-cleanup.sh",
+            "timeout": 3
+          }
+        ]
+      }
+    ]
+  }
+}

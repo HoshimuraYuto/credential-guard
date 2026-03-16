@@ -1,0 +1,27 @@
+# Network commands used for exfiltration
+# Used by gate-2-exfil-guard.sh
+#
+# One command name per line. Lines starting with # and blank lines are ignored.
+#
+# Note: Common English words that happen to be command names (host, mail, etc.)
+# are excluded to avoid false positives. Gate 3 (prompt) covers those.
+
+# --- HTTP clients ---
+curl
+wget
+
+# --- Low-level sockets ---
+nc
+ncat
+netcat
+socat
+
+# --- File transfer ---
+scp
+rsync
+ftp
+sftp
+
+# --- DNS (exfiltration vector) ---
+dig
+nslookup

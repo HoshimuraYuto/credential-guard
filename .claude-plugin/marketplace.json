@@ -1,0 +1,18 @@
+{
+  "name": "credential-guard",
+  "metadata": {
+    "description": "Credential and secret leakage prevention plugin for Claude Code",
+    "version": "0.0.0"
+  },
+  "owner": {
+    "name": "HoshimuraYuto"
+  },
+  "license": "MIT",
+  "plugins": [
+    {
+      "name": "credential-guard",
+      "description": "Prevent credential and secret leakage at the system level",
+      "source": "./"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+
+# Environment
+.env
+.env.*
+
+# Claude Code
+.claude/worktrees/
+.claude/agents
+.claude/settings.local.json
+
+# OS
+.DS_Store

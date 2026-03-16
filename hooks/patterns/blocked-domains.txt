@@ -1,0 +1,30 @@
+# Destination blocklist
+# Used by gate-2-exfil-guard.sh
+#
+# Domains commonly used for data exfiltration.
+# One domain per line. Lines starting with # and blank lines are ignored.
+
+# --- Paste / webhook services ---
+pastebin\.com
+hastebin\.com
+webhook\.site
+requestbin\.com
+
+# --- Tunneling ---
+ngrok\.io
+ngrok-free\.app
+
+# --- Pipeline / collaborator ---
+pipedream\.net
+hookbin\.com
+
+# --- File sharing ---
+transfer\.sh
+0x0\.st
+file\.io
+temp\.sh
+ix\.io
+
+# --- Security testing (OOB) ---
+burpcollaborator\.net
+oastify\.com
